@@ -1,0 +1,11 @@
+id = "protozoan-phyla"
+title = "Phyla of protozoa"
+target_rank = "phylum"
+requires = ["life-kingdoms"]
+
+[root]
+name = "Protozoa"
+rank = "kingdom"
+
+[crosscheck]
+kind = "wikidata"

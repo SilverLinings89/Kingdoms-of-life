@@ -1,0 +1,7 @@
+config.toml
+work/
+cache/
+out/
+data/*.csv
+__pycache__/
+.claude/settings.local.json

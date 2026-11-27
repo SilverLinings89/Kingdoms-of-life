@@ -1,0 +1,11 @@
+id = "arthropod-classes"
+title = "Classes of arthropods"
+target_rank = "class"
+requires = ["animal-phyla"]
+
+[root]
+name = "Arthropoda"
+rank = "phylum"
+
+[crosscheck]
+kind = "wikidata"

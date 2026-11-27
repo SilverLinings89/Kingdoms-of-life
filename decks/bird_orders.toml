@@ -1,0 +1,12 @@
+id = "bird-orders"
+title = "Orders of birds"
+target_rank = "order"
+requires = ["chordate-classes"]
+
+[root]
+name = "Aves"
+rank = "class"
+
+[crosscheck]
+kind = "wikidata"
+# For a stronger check, export AviList as a species-level CSV with an order column and use kind = "csv".

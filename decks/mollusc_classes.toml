@@ -1,0 +1,11 @@
+id = "mollusc-classes"
+title = "Classes of molluscs"
+target_rank = "class"
+requires = ["animal-phyla"]
+
+[root]
+name = "Mollusca"
+rank = "phylum"
+
+[crosscheck]
+kind = "wikidata"

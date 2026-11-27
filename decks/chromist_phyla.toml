@@ -1,0 +1,11 @@
+id = "chromist-phyla"
+title = "Phyla of chromists"
+target_rank = "phylum"
+requires = ["life-kingdoms"]
+
+[root]
+name = "Chromista"
+rank = "kingdom"
+
+[crosscheck]
+kind = "wikidata"

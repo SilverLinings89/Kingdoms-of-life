@@ -1,0 +1,11 @@
+id = "fungus-classes"
+title = "Classes of fungi"
+target_rank = "class"
+requires = ["fungus-phyla"]
+
+[root]
+name = "Fungi"
+rank = "kingdom"
+
+[crosscheck]
+kind = "wikidata"

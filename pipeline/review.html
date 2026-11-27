@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck review</title>
+<style>
+:root {
+  --sheet: #eef2ef; --panel: #f9fbf9; --ink: #1c2b26; --muted: #5b6b64; --rule: #cfd8d2;
+  --ok: #2f7d4f; --bad: #b3261e; --wait: #9a6200; --focus: #2457a6;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sheet: #121a17; --panel: #18221e; --ink: #e3ebe6; --muted: #9aaba3; --rule: #2c3a34;
+    --ok: #6cc28f; --bad: #f08a80; --wait: #e2b45a; --focus: #8fb4f0; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--sheet); color: var(--ink); font: 15px/1.5 var(--sans); display: grid;
+  grid-template-columns: 19rem 1fr; }
+nav { border-right: 1px solid var(--rule); overflow-y: auto; padding: 1rem 0; }
+nav .deck-label { margin: 0 1rem .2rem; }
+nav select { font: 600 1rem var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 4px; margin: 0 1rem .4rem; padding: .3rem .4rem; width: calc(100% - 2rem); }
+nav .progress { color: var(--muted); font-size: .85rem; margin: 0 1rem .75rem; }
+nav button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; gap: .5rem; width: 100%;
+  padding: .35rem 1rem; cursor: pointer; font-family: var(--serif); font-size: 1rem; }
+nav button[aria-current="true"] { background: var(--panel); box-shadow: inset 3px 0 var(--ink); }
+nav button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+nav .tally { font: .8rem var(--sans); color: var(--muted); }
+nav .tally.done { color: var(--ok); }
+nav .tally.attn { color: var(--wait); }
+main { overflow-y: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+article { max-width: 46rem; }
+.taxon-name { font: 400 2.4rem/1.1 var(--serif); margin: 0; letter-spacing: -.01em; }
+.meta { color: var(--muted); margin: .4rem 0 1.25rem; }
+.meta strong { color: var(--ink); font-weight: 600; }
+.agree { display: inline-block; padding: 0 .4rem; border: 1px solid currentColor; border-radius: 3px;
+  font-size: .8rem; }
+.agree.both { color: var(--ok); } .agree.col_only, .agree.checklist_only { color: var(--wait); }
+.agree.unchecked { color: var(--muted); }
+.intro { font-family: var(--serif); font-size: 1.05rem; line-height: 1.6; border-left: 2px solid var(--rule);
+  padding-left: 1rem; margin: 0 0 1.5rem; }
+.row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1.5rem; }
+label { display: grid; gap: .2rem; font-size: .85rem; color: var(--muted); }
+input[type=text], textarea { font: inherit; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 4px; padding: .35rem .5rem; min-width: 16rem; }
+textarea { width: 100%; min-height: 4.5rem; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.seg button { font: inherit; background: var(--panel); color: var(--ink); border: 0; padding: .35rem .8rem; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.warn { color: var(--wait); margin: 0 0 1rem; }
+h2 { font: 600 1rem var(--sans); margin: 2rem 0 .5rem; display: flex; justify-content: space-between; align-items: baseline; }
+.fact { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1rem;
+  margin-bottom: .75rem; }
+.fact.approved { border-left: 4px solid var(--ok); }
+.fact.rejected { border-left: 4px solid var(--bad); opacity: .65; }
+.fact.failed { border-style: dashed; }
+.fact:focus-within, .fact.focused { outline: 2px solid var(--focus); }
+.fact .kind { font-size: .8rem; color: var(--muted); }
+.fact .text { font-family: var(--serif); font-size: 1.1rem; margin: .2rem 0 .5rem; }
+.fact blockquote { margin: 0 0 .6rem; padding-left: .8rem; border-left: 2px solid var(--rule); color: var(--muted);
+  font-size: .92rem; }
+.fact .problems { color: var(--bad); font-size: .9rem; margin: 0 0 .5rem; padding-left: 1.1rem; }
+.fact .judge { color: var(--ok); font-size: .85rem; margin: 0 0 .5rem; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.actions button, h2 button { font: inherit; font-size: .9rem; padding: .25rem .7rem; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--rule); background: transparent; color: var(--ink); }
+.actions button.approve[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+.actions button.reject[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #fff; }
+.edited { font-size: .8rem; color: var(--wait); }
+details { margin-top: 1rem; color: var(--muted); }
+.keys { color: var(--muted); font-size: .85rem; margin-top: 3rem; }
+kbd { font: .8rem var(--sans); border: 1px solid var(--rule); border-radius: 3px; padding: 0 .3rem; }
+a { color: var(--focus); }
+@media (max-width: 720px) {
+  body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  nav { border-right: 0; border-bottom: 1px solid var(--rule); max-height: 35vh; }
+}
+@media (prefers-reduced-motion: no-preference) { .fact { transition: opacity .15s; } }
+</style>
+</head>
+<body>
+<nav aria-label="Taxa"><label class="deck-label" for="deck-pick">Deck</label><select id="deck-pick"></select><p class="progress" id="progress"></p><div id="list"></div></nav>
+<main><article id="detail"><p>Loading review data.</p></article>
+<p class="keys"><kbd>J</kbd> and <kbd>K</kbd> move between facts. <kbd>A</kbd> approves, <kbd>R</kbd> rejects.
+<kbd>N</kbd> and <kbd>P</kbd> switch groups.</p></main>
+<script>
+let decks = [], deck, taxa = [], current = 0, focusFact = 0;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function deckLabel(d) {
+  if (!d.ready) return `${d.title} (not fetched yet)`;
+  const todo = d.undecided + d.open_facts;
+  if (todo) return `${d.title} (${todo} to do)`;
+  return d.no_facts ? `${d.title} (${d.no_facts} no facts)` : `${d.title} (done)`;
+}
+
+async function loadDecks(wantDeck, wantTaxon) {
+  decks = await (await fetch("/api/decks")).json();
+  const pick = $("#deck-pick");
+  pick.innerHTML = decks.map(d => `<option value="${esc(d.id)}" ${d.ready ? "" : "disabled"}>${esc(deckLabel(d))}</option>`).join("");
+  const first = decks.find(d => d.id === wantDeck && d.ready) || decks.find(d => d.ready);
+  if (!first) { $("#detail").innerHTML = "<p>No deck has data yet. Run <code>python -m pipeline run</code> first.</p>"; return; }
+  pick.value = first.id;
+  pick.onchange = () => loadDeck(pick.value);
+  await loadDeck(first.id, wantTaxon);
+}
+
+async function loadDeck(id, wantTaxon) {
+  const res = await fetch("/api/data?deck=" + encodeURIComponent(id));
+  const data = await res.json();
+  if (!res.ok) { $("#detail").innerHTML = `<p>${esc(data.error)}</p>`; return; }
+  deck = data.deck; taxa = data.taxa;
+  const i = taxa.findIndex(t => t.name === wantTaxon);
+  document.title = `Review: ${deck.title}`;
+  select(i >= 0 ? i : 0);
+}
+
+function load() {
+  const [d, t] = decodeURIComponent(location.hash.slice(1)).split("/");
+  loadDecks(d, t);
+}
+
+function tally(t) {
+  const passed = t.facts.filter(f => f.passed);
+  const open = passed.filter(f => !f.status).length;
+  return {passed: passed.length, open, approved: t.facts.filter(f => f.status === "approved").length};
+}
+
+function renderList() {
+  const done = taxa.filter(t => t.include === false || (t.include === true && tally(t).open === 0 && tally(t).approved > 0)).length;
+  $("#progress").textContent = `${done} of ${taxa.length} groups finished`;
+  $("#list").innerHTML = taxa.map((t, i) => {
+    const c = tally(t);
+    let label, cls = "";
+    if (t.include === null) { label = "decide"; cls = "attn"; }
+    else if (t.include === false) label = "left out";
+    else if (c.open) label = `${c.open} to review`;
+    else if (!c.approved) { label = "no facts"; cls = "attn"; }
+    else { label = `${c.approved} approved`; cls = "done"; }
+    return `<button data-i="${i}" aria-current="${i === current}">${esc(t.name)}<span class="tally ${cls}">${label}</span></button>`;
+  }).join("");
+  $("#list").querySelectorAll("button").forEach(b => b.onclick = () => select(+b.dataset.i));
+}
+
+function select(i) {
+  if (!taxa.length) { current = 0; renderList(); renderDetail(); return; }
+  current = (i + taxa.length) % taxa.length; focusFact = 0;
+  history.replaceState(null, "", "#" + encodeURIComponent(deck.id + "/" + taxa[current].name));
+  renderList(); renderDetail(); $("main").scrollTop = 0;
+}
+
+async function decide(field, value, factId) {
+  const t = taxa[current];
+  const res = await fetch("/api/decide", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({deck: deck.id, taxon: t.name, field, value, fact_id: factId})});
+  if (!res.ok) { alert((await res.json()).error); return; }
+  taxa[current] = await res.json();
+  renderList(); renderDetail();
+  const d = decks.find(x => x.id === deck.id);
+  if (d) { d.undecided = taxa.filter(x => x.include === null).length;
+    d.open_facts = taxa.reduce((n, x) => n + tally(x).open, 0);
+    d.no_facts = taxa.filter(x => x.include === true && !tally(x).approved).length;
+    $("#deck-pick").selectedOptions[0].textContent = deckLabel(d); }
+}
+
+function renderDetail() {
+  const t = taxa[current];
+  if (!t) { $("#detail").innerHTML = "<p>No taxa found. Run the earlier stages first.</p>"; return; }
+  const cc = t.crosscheck, link = t.link, a = t.article;
+  const agreeText = {both: `In COL and ${deck.checklist}`, col_only: "Only in COL", checklist_only: `Only in ${deck.checklist}`,
+    unchecked: "Not cross-checked"}[cc.status];
+  const defaultNote = t.include_is_default && t.include !== null && cc.status !== "both" && cc.status !== "unchecked"
+    ? `Started as ${t.include ? "included" : "left out"} because ${deck.checklist} is a broad source. Confirm or change it.` : "";
+  const counts = [cc.col_species != null ? `${cc.col_species} species in COL` : "",
+                  cc.checklist_species != null ? `${cc.checklist_species} in ${deck.checklist}` : ""].filter(Boolean).join(", ");
+  const plural = {family: ["family", "families"], order: ["order", "orders"], class: ["class", "classes"], genus: ["genus", "genera"],
+    phylum: ["phylum", "phyla"], kingdom: ["kingdom", "kingdoms"]};
+  const n = t.col?.children?.length || 0, forms = plural[t.col?.children_rank] || ["group", "groups"];
+  const kids = n ? `${n} ${forms[n === 1 ? 0 : 1]}` : "";
+  const warnings = [];
+  if (defaultNote) warnings.push(defaultNote);
+  if (link.note) warnings.push(link.note);
+  if (link.status !== "ok") warnings.push(`Wikidata link: ${link.status}. ${link.candidates?.length ? "Candidates: " + link.candidates.map(c => c.qid).join(", ") : ""}`);
+  if (cc.children_only_in_col?.length) warnings.push(`Only COL lists: ${cc.children_only_in_col.join(", ")}`);
+  if (cc.children_only_in_checklist?.length) warnings.push(`Only ${deck.checklist} lists: ${cc.children_only_in_checklist.join(", ")}`);
+
+  const passed = t.facts.filter(f => f.passed), failed = t.facts.filter(f => !f.passed);
+  $("#detail").innerHTML = `
+    <h1 class="taxon-name">${esc(t.name)}</h1>
+    <p class="meta"><span class="agree ${cc.status}">${agreeText}</span> ${esc(counts)}${kids ? ", " + kids : ""}
+      ${a ? `<br>Wikipedia: <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>, revision ${esc(a.revid)}` : ""}${link.qid ? `, Wikidata <a href="https://www.wikidata.org/wiki/${esc(link.qid)}" target="_blank" rel="noopener">${esc(link.qid)}</a>` : ""}</p>
+    ${warnings.map(w => `<p class="warn">${esc(w)}</p>`).join("")}
+    ${a ? `<p class="intro">${esc((a.lead || "").split("\n")[0])}</p>` : "<p class=warn>No article fetched.</p>"}
+    <div class="row">
+      <div><label id="inc-l">Include in deck</label>
+        <span class="seg" role="group" aria-labelledby="inc-l">
+          <button data-inc="true" aria-pressed="${t.include === true}">Include</button>
+          <button data-inc="false" aria-pressed="${t.include === false}">Leave out</button>
+        </span></div>
+      <label>Common name <input type="text" id="common" value="${esc(t.common_name)}"></label>
+    </div>
+    <label>Reviewer note, shown in the app<textarea id="note">${esc(t.note)}</textarea></label>
+    <h2><span>Verified facts (${passed.length})</span>
+      ${passed.some(f => !f.status) ? `<button id="approve-all">Approve all unreviewed</button>` : ""}</h2>
+    ${passed.length ? passed.map(factCard).join("") : "<p>No facts passed verification. Rerun enrich with --force, or leave this group out.</p>"}
+    ${failed.length ? `<details><summary>Failed verification (${failed.length})</summary>${failed.map(factCard).join("")}</details>` : ""}`;
+
+  $("#detail").querySelectorAll("[data-inc]").forEach(b => b.onclick = () => decide("include", b.dataset.inc === "true"));
+  $("#common").onchange = e => decide("common_name", e.target.value);
+  $("#note").onchange = e => decide("note", e.target.value);
+  const all = $("#approve-all");
+  if (all) all.onclick = async () => { for (const f of passed.filter(f => !f.status)) await decide("fact", {status: "approved"}, f.id); };
+  $("#detail").querySelectorAll(".fact").forEach(card => {
+    const id = card.dataset.id, f = t.facts.find(x => x.id === id);
+    card.querySelector(".approve")?.addEventListener("click", () => decide("fact", f.status === "approved" ? null : {status: "approved", text: f.edited_text}, id));
+    card.querySelector(".reject")?.addEventListener("click", () => decide("fact", f.status === "rejected" ? null : {status: "rejected"}, id));
+    card.querySelector(".edit")?.addEventListener("click", () => {
+      const text = prompt("Edit the fact. Keep it supported by the quote.", f.edited_text || f.text);
+      if (text !== null) decide("fact", {status: "approved", text}, id);
+    });
+  });
+  highlight();
+}
+
+function factCard(f) {
+  const cls = [f.status || "", f.passed ? "" : "failed"].join(" ");
+  return `<div class="fact ${cls}" data-id="${f.id}" tabindex="-1">
+    <div class="kind">${esc(f.kind)}${f.edited_text ? ' <span class="edited">edited by reviewer</span>' : ""}</div>
+    <p class="text">${esc(f.edited_text || f.text)}</p>
+    <blockquote>${esc(f.quote)}</blockquote>
+    ${f.problems.length ? `<ul class="problems">${f.problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+    ${f.passed && f.judge?.reason ? `<p class="judge">Verifier: ${esc(f.judge.reason)}</p>` : ""}
+    ${f.passed ? `<div class="actions">
+      <button class="approve" aria-pressed="${f.status === "approved"}">Approve</button>
+      <button class="reject" aria-pressed="${f.status === "rejected"}">Reject</button>
+      <button class="edit">Edit and approve</button></div>` : ""}
+  </div>`;
+}
+
+function cards() { return [...document.querySelectorAll(".fact:not(.failed)")]; }
+function highlight() {
+  cards().forEach((c, i) => c.classList.toggle("focused", i === focusFact));
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const list = cards(), card = list[focusFact];
+  const k = e.key.toLowerCase();
+  if (k === "j") { focusFact = Math.min(focusFact + 1, list.length - 1); highlight(); list[focusFact]?.scrollIntoView({block: "nearest"}); }
+  else if (k === "k") { focusFact = Math.max(focusFact - 1, 0); highlight(); list[focusFact]?.scrollIntoView({block: "nearest"}); }
+  else if (k === "a" && card) { card.querySelector(".approve").click(); focusFact = Math.min(focusFact + 1, list.length - 1); }
+  else if (k === "r" && card) { card.querySelector(".reject").click(); focusFact = Math.min(focusFact + 1, list.length - 1); }
+  else if (k === "n") select(current + 1);
+  else if (k === "p") select(current - 1);
+});
+
+load();
+</script>
+</body>
+</html>

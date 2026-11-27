@@ -1,0 +1,11 @@
+id = "chordate-classes"
+title = "Classes of chordates"
+target_rank = "class"
+requires = ["animal-phyla"]
+
+[root]
+name = "Chordata"
+rank = "phylum"
+
+[crosscheck]
+kind = "wikidata"

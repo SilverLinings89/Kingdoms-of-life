@@ -1,0 +1,18 @@
+id = "mammal-orders"
+title = "Orders of mammals"
+target_rank = "order"
+requires = ["chordate-classes"]
+
+[root]
+name = "Mammalia"
+rank = "class"
+wikidata = "Q7377"
+
+[crosscheck]
+kind = "csv"
+name = "Mammal Diversity Database"
+version = "2.5"
+url = "https://zenodo.org/record/4139722"
+license = ""   # copy the license shown on the Zenodo record
+# Species-level CSV from the MDD release on Zenodo. Path is relative to this file.
+csv = "../data/MDD.csv"

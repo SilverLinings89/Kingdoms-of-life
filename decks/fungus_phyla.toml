@@ -1,0 +1,11 @@
+id = "fungus-phyla"
+title = "Phyla of fungi"
+target_rank = "phylum"
+requires = ["life-kingdoms"]
+
+[root]
+name = "Fungi"
+rank = "kingdom"
+
+[crosscheck]
+kind = "wikidata"

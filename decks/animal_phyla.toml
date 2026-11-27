@@ -1,0 +1,11 @@
+id = "animal-phyla"
+title = "Phyla of animals"
+target_rank = "phylum"
+requires = ["life-kingdoms"]
+
+[root]
+name = "Animalia"
+rank = "kingdom"
+
+[crosscheck]
+kind = "wikidata"

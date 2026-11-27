@@ -1,0 +1,14 @@
+# The top of the tree. No [root], so the search covers the whole COL release.
+id = "life-kingdoms"
+title = "Kingdoms of life"
+target_rank = "kingdom"
+# COL files viruses next to the kingdoms, but they are not cellular life.
+exclude = ["Viruses"]
+
+[crosscheck]
+kind = "wikidata"
+
+[facts]
+traits = 4
+fun = 3
+members = 2

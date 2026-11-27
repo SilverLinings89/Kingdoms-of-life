@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(python -m unittest *)",
+      "Bash(python3 -m unittest *)",
+      "Bash(python -m pipeline *)",
+      "Bash(python3 -m pipeline *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "WebFetch(domain:api.checklistbank.org)",
+      "WebFetch(domain:www.catalogueoflife.org)",
+      "WebFetch(domain:query.wikidata.org)",
+      "WebFetch(domain:www.wikidata.org)",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:zenodo.org)",
+      "WebFetch(domain:code.claude.com)"
+    ],
+    "ask": [
+      "Bash(git push *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)"
+    ]
+  }
+}

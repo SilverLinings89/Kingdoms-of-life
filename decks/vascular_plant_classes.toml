@@ -1,0 +1,11 @@
+id = "vascular-plant-classes"
+title = "Classes of vascular plants"
+target_rank = "class"
+requires = ["plant-phyla"]
+
+[root]
+name = "Tracheophyta"
+rank = "phylum"
+
+[crosscheck]
+kind = "wikidata"

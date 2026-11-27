@@ -1,0 +1,12 @@
+id = "insect-orders"
+title = "Orders of insects"
+target_rank = "order"
+requires = ["arthropod-classes"]
+
+[root]
+name = "Insecta"
+rank = "class"
+
+[crosscheck]
+kind = "wikidata"
+# Insect orders are fairly stable. Wikidata is enough as a second source here.

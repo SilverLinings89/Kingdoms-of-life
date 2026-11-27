@@ -1,0 +1,11 @@
+id = "plant-phyla"
+title = "Phyla of plants"
+target_rank = "phylum"
+requires = ["life-kingdoms"]
+
+[root]
+name = "Plantae"
+rank = "kingdom"
+
+[crosscheck]
+kind = "wikidata"

@@ -1,0 +1,20 @@
+id = "vascular-plant-orders"
+title = "Orders of vascular plants"
+target_rank = "order"
+requires = ["vascular-plant-classes"]
+
+# Rooted at the phylum, not at a flowering plant class, so the deck keeps every
+# order even if COL splits flowering plants across more than one class.
+[root]
+name = "Tracheophyta"
+rank = "phylum"
+
+[crosscheck]
+kind = "wikidata"
+# For a stronger check of flowering plant orders, export a species-level CSV with an
+# order column from World Flora Online and use kind = "csv".
+
+[facts]
+traits = 3
+fun = 2
+members = 2
